@@ -242,5 +242,31 @@
     Dit is een indicatieve berekening op basis van de door u ingevoerde en/of ingestelde waarden. Aan de uitkomst kunnen geen rechten worden ontleend. — Comfort Partners | TBI
   </footer>
 
+  <div class="modal-overlay" id="addressModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle">
+      <h2 class="modal-title" id="addressModalTitle">Adres van de rapportage</h2>
+      <p class="modal-help">Voor welk adres wordt deze besparingsrapportage opgesteld?</p>
+      <input type="text" id="addressInput" placeholder="Straatnaam 1, Plaats" aria-label="Adres">
+      <p class="modal-error" id="addressError" hidden>Vul een adres in.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="addressCancel">Annuleren</button>
+        <button type="button" class="btn-primary" id="addressConfirm">Genereer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay pdf" id="pdfModal" hidden>
+    <div class="modal-card pdf-card" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+      <h2 class="modal-title" id="pdfModalTitle">Rapportage</h2>
+      <iframe id="pdfFrame" title="Rapportage voorbeeld"></iframe>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="pdfClose">Sluiten</button>
+        <a class="btn-primary" id="pdfDownload" download>Download PDF</a>
+      </div>
+      <a class="pdf-newtab" id="pdfNewTab" target="_blank" rel="noopener">Openen in nieuw tabblad</a>
+    </div>
+  </div>
+
 </div>
+
 
