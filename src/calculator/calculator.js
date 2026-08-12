@@ -343,12 +343,19 @@ export default function initCalculator(){
       state.rendementCV = STANDAARD.rendementCV;
       state.m3PerBewoner = STANDAARD.m3PerBewoner;
       state.m3KokenOpGas = STANDAARD.m3KokenOpGas;
+      state.dekkingsgraad = STANDAARD.dekkingsgraad;
+      state.cop = STANDAARD.cop;
+      state.huurverhogingAan = STANDAARD.huurverhogingAan;
       q('gasprijsInput').value = STANDAARD.gasprijs;
       q('elektraprijsInput').value = STANDAARD.elektraprijs;
       q('omrekenfactorInput').value = STANDAARD.omrekenfactor;
       q('rendementCVInput').value = STANDAARD.rendementCV * 100;
       q('m3PerBewonerRange').value = STANDAARD.m3PerBewoner;
       q('m3KokenRange').value = STANDAARD.m3KokenOpGas;
+      q('dekkingsgraadRange').value = STANDAARD.dekkingsgraad * 100;
+      q('copRange').value = STANDAARD.cop;
+      q('huurverhogingToggle').checked = STANDAARD.huurverhogingAan;
+
       markDirty();
     });
 
