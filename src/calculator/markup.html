@@ -1,0 +1,244 @@
+
+<div class="app-shell">
+
+  <header class="app-header">
+    <div class="brand">Comfort Partners<span class="sep">|</span><span class="sub2">TBI</span></div>
+    <div class="tagline">Besparingscalculator hybride warmtepomp</div>
+  </header>
+
+  <main>
+
+    <section class="input-section">
+      <p class="eyebrow">Stap 1</p>
+      <h1 class="input-label">Uw jaarlijks gasverbruik</h1>
+      <p class="input-help">Vul het gasverbruik van het afgelopen jaar in — u vindt dit op uw jaarafrekening van de energieleverancier.</p>
+
+      <div class="gas-input-row">
+        <input type="number" id="gasverbruikNumber" inputmode="numeric" min="0" step="10" value="1000" aria-label="Jaarlijks gasverbruik in kubieke meter">
+        <span class="unit">m³ / jaar</span>
+      </div>
+      <input type="range" id="gasverbruikRange" min="0" max="4000" step="10" value="1000" aria-label="Jaarlijks gasverbruik in kubieke meter">
+      <div class="range-scale"><span>0</span><span>2.000</span><span>4.000+</span></div>
+    </section>
+
+    <section class="huishouden-section">
+      <p class="eyebrow">Stap 2</p>
+      <h1 class="input-label">Uw huishouden</h1>
+
+      <div class="field-group">
+        <div class="field-row">
+          <span class="field-name">Aantal bewoners</span>
+        </div>
+        <div class="select-wrap">
+          <select id="bewonersSelect" aria-label="Aantal bewoners">
+            <option value="1">1 bewoner</option>
+            <option value="2" selected>2 bewoners</option>
+            <option value="3">3 bewoners</option>
+            <option value="4">4 bewoners</option>
+            <option value="5">5 bewoners</option>
+            <option value="6">6 of meer bewoners</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:8px;">
+        <div class="switch-row">
+          <div>
+            <span class="field-name">Koken op gas</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="kokenOpGasToggle" aria-label="Koken op gas">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <p class="derived-note">Berekend basisverbruik: <strong id="derivedBasisverbruik">100 m³</strong></p>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="btn-primary" id="calcButton">Berekenen</button>
+      <button type="button" class="btn-secondary" id="resetButton">Reset</button>
+    </div>
+    <p class="stale-note" id="staleNote" hidden><span class="dot"></span>Uw invoer is gewijzigd sinds de laatste berekening.</p>
+
+    <section aria-live="polite">
+      <p class="eyebrow">Resultaat</p>
+
+      <div class="result-placeholder" id="resultPlaceholder">
+        Klik op <strong>Berekenen</strong> om uw geschatte besparing te zien.
+      </div>
+
+      <div id="resultContent" hidden>
+        <div class="meter-card">
+          <p class="meter-label">Geschatte besparing per jaar</p>
+          <p class="meter-sublabel" id="meterSublabel" hidden>na huurverhoging</p>
+          <div class="meter-digits"><span id="meterValue">€ 0</span></div>
+          <div class="meter-note" id="meterNote">
+            <span class="dot"></span>
+            <span id="meterNoteText">Berekening laden…</span>
+          </div>
+        </div>
+
+        <div class="compare">
+          <div class="compare-row old">
+            <span>Huidige energierekening</span>
+            <span class="amt" id="oudBedrag">€ 0</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill old" id="oudBar" style="width:0%"></div></div>
+
+          <div class="compare-row new">
+            <span>Nieuwe energierekening</span>
+            <span class="amt" id="nieuwBedrag">€ 0</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill new" id="nieuwBar" style="width:0%"></div></div>
+
+          <div class="reduction-line">
+            <span>Gasverbruik</span>
+            <span><strong id="gasReductie">1.000 → 460 m³</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="advanced-main-toggle" id="advancedToggle" aria-expanded="false" aria-controls="advancedPanel">
+      <span class="label-group">
+        <svg class="chev" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3.5C13 3.5 9 6.5 9 10s4 6.5 4 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-90 10 10)"/></svg>
+        Instellingen
+      </span>
+      <span class="status-pill" id="statusPill"><span class="sdot"></span><span id="statusPillText">–</span></span>
+    </button>
+
+    <div id="advancedPanel">
+      <div class="settings-inner">
+
+        <div class="model-check-detail" id="modelCheckDetail">
+          Alle model-instellingen staan op de standaardwaarde.
+        </div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <span class="field-name">Dekkingsgraad warmtepomp</span>
+            <span class="field-value" id="dekkingsgraadValue">70%</span>
+            <button class="field-reset" id="dekkingsgraadReset" hidden>↺ standaard</button>
+          </div>
+          <p class="field-help">Aandeel van de ruimteverwarming dat de warmtepomp overneemt van de CV-ketel.</p>
+          <input type="range" id="dekkingsgraadRange" min="0" max="100" step="1" value="70" aria-label="Dekkingsgraad warmtepomp in procent">
+          <div class="range-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="field-row">
+            <span class="field-name">COP warmtepomp</span>
+            <span class="field-value" id="copValue">3,7</span>
+            <button class="field-reset" id="copReset" hidden>↺ standaard</button>
+          </div>
+          <p class="field-help">Coefficient of Performance: hoeveel kWh warmte de warmtepomp levert per kWh elektriciteit.</p>
+          <input type="range" id="copRange" min="2" max="6" step="0.1" value="3.7" aria-label="COP warmtepomp">
+          <div class="range-scale"><span>2,0</span><span>4,0</span><span>6,0</span></div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="switch-row">
+            <div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;">
+                <span class="field-name">Huurverhoging</span>
+                <button class="field-reset" id="huurverhogingReset" hidden>↺ standaard</button>
+              </div>
+              <p class="field-help">Trekt € 120 per jaar af van de besparing, bijvoorbeeld bij een huurverhoging na installatie.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="huurverhogingToggle" aria-label="Huurverhoging meenemen in de berekening">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <button class="advanced-toggle" id="constantenToggle" aria-expanded="false" aria-controls="constantenPanel">
+          Prijzen &amp; constanten (geavanceerd)
+          <svg class="chev" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3.5C13 3.5 9 6.5 9 10s4 6.5 4 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-90 10 10)"/></svg>
+        </button>
+
+        <div id="constantenPanel">
+          <div class="constanten-inner">
+
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-name">Gasprijs</span>
+                <button class="field-reset" id="gasprijsReset" hidden>↺ standaard</button>
+              </div>
+              <div class="const-input-row">
+                <input type="number" id="gasprijsInput" step="0.001" value="1.338" aria-label="Gasprijs in euro per kubieke meter">
+                <span class="const-unit">€ / m³</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-name">Elektraprijs</span>
+                <button class="field-reset" id="elektraprijsReset" hidden>↺ standaard</button>
+              </div>
+              <div class="const-input-row">
+                <input type="number" id="elektraprijsInput" step="0.001" value="0.204" aria-label="Elektraprijs in euro per kWh">
+                <span class="const-unit">€ / kWh</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-name">Omrekenfactor m³ → kWh</span>
+                <button class="field-reset" id="omrekenfactorReset" hidden>↺ standaard</button>
+              </div>
+              <div class="const-input-row">
+                <input type="number" id="omrekenfactorInput" step="0.01" value="9.77" aria-label="Omrekenfactor van kubieke meter naar kWh">
+                <span class="const-unit">–</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-name">Rendement CV</span>
+                <button class="field-reset" id="rendementCVReset" hidden>↺ standaard</button>
+              </div>
+              <div class="const-input-row">
+                <input type="number" id="rendementCVInput" step="1" value="95" aria-label="Rendement CV in procent">
+                <span class="const-unit">%</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <span class="field-name">M³ per bewoner</span>
+                <span class="field-value" id="m3PerBewonerValue">50 m³</span>
+                <button class="field-reset" id="m3PerBewonerReset" hidden>↺ standaard</button>
+              </div>
+              <input type="range" id="m3PerBewonerRange" min="0" max="70" step="1" value="50" aria-label="Gasverbruik per bewoner in kubieke meter">
+              <div class="range-scale"><span>0</span><span>35</span><span>70</span></div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:8px;">
+              <div class="field-row">
+                <span class="field-name">M³ voor koken op gas</span>
+                <span class="field-value" id="m3KokenValue">37 m³</span>
+                <button class="field-reset" id="m3KokenReset" hidden>↺ standaard</button>
+              </div>
+              <input type="range" id="m3KokenRange" min="20" max="50" step="1" value="37" aria-label="Gasverbruik voor koken op gas in kubieke meter">
+              <div class="range-scale"><span>20</span><span>35</span><span>50</span></div>
+            </div>
+
+            <button class="reset-all-btn" id="resetAllBtn">Herstel alle constanten naar standaardwaarden</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </main>
+
+  <footer>
+    Dit is een indicatieve berekening op basis van de door u ingevoerde en/of ingestelde waarden. Aan de uitkomst kunnen geen rechten worden ontleend. — Comfort Partners | TBI
+  </footer>
+
+</div>
+
