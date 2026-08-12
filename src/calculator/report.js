@@ -147,10 +147,11 @@ export function buildReportPdf(data) {
   doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
-  doc.text("Prijzen & constanten (geavanceerd)", M, y);
-  y += 4;
+  doc.text("Prijzen & constanten", M, y);
+  y += 2.5;
   doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-  doc.line(M, y - 2, W - M, y - 2);
+  doc.line(M, y, W - M, y);
+  y += 6;
 
   function smallRow(label, value) {
     doc.setFont("helvetica", "normal");
@@ -158,7 +159,7 @@ export function buildReportPdf(data) {
     doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
     doc.text(label, M, y);
     doc.text(String(value), W - M, y, { align: "right" });
-    y += 4.6;
+    y += 5.2;
   }
   smallRow("Gasprijs", fmtNum2.format(s.gasprijs) + " EUR / m³");
   smallRow("Elektraprijs", fmtNum2.format(s.elektraprijs) + " EUR / kWh");
@@ -174,6 +175,116 @@ export function buildReportPdf(data) {
     W - 2 * M
   );
   doc.text(disclaimer, M, y);
+
+  // ---- Pagina 2: toelichting op de berekening ----
+  doc.addPage();
+  y = 0;
+  doc.setFillColor(PURPLE[0], PURPLE[1], PURPLE[2]);
+  doc.rect(0, 0, W, 30, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9);
+  doc.text("COMFORT PARTNERS | TBI", M, 12);
+  doc.setFontSize(15);
+  doc.text("Toelichting op de berekening", M, 22);
+  y = 42;
+
+  doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  var intro = doc.splitTextToSize(
+    "Hieronder staat per variabele uit de sectie 'Berekening' beschreven hoe deze wordt bepaald. Het gaat om de gebruikte logica en formules, niet om de uitkomsten zelf.",
+    W - 2 * M
+  );
+  doc.text(intro, M, y);
+  y += intro.length * 4.6 + 6;
+
+  function explain(term, formula, text) {
+    var body = doc.splitTextToSize(text, W - 2 * M);
+    var needed = 6 + (formula ? 5 : 0) + body.length * 4.6 + 6;
+    if (y + needed > 280) {
+      doc.addPage();
+      y = 25;
+    }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(INK[0], INK[1], INK[2]);
+    doc.text(term, M, y);
+    y += 5;
+    if (formula) {
+      doc.setFont("courier", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(PURPLE[0], PURPLE[1], PURPLE[2]);
+      var fl = doc.splitTextToSize(formula, W - 2 * M);
+      doc.text(fl, M, y);
+      y += fl.length * 4.2 + 1.5;
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+    doc.text(body, M, y);
+    y += body.length * 4.6 + 6;
+  }
+
+  explain(
+    "Basisverbruik",
+    "basisverbruik = (aantal bewoners x m3 per bewoner) + (koken op gas ? m3 voor koken : 0)",
+    "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner en, indien van toepassing, koken op gas. Dit deel verandert niet door de warmtepomp (koken uitgezonderd van de besparing)."
+  );
+
+  explain(
+    "Gasverbruik nu",
+    "gasverbruik nu = ingevoerd jaarlijks gasverbruik",
+    "Het huidige totale gasverbruik per jaar zoals ingevoerd in stap 1. Hierin zitten zowel verwarming als het basisverbruik."
+  );
+
+  explain(
+    "Gasverbruik voor verwarming",
+    "gas voor verwarming = gasverbruik nu - basisverbruik",
+    "Het deel van het gasverbruik dat naar ruimteverwarming gaat. Alleen dit deel kan door de warmtepomp worden overgenomen."
+  );
+
+  explain(
+    "Gasverbruik na installatie",
+    "gas na installatie = basisverbruik + (gas voor verwarming x (1 - dekkingsgraad))",
+    "De warmtepomp neemt een deel van de warmtevraag over: de dekkingsgraad. Het resterende deel van de verwarming blijft op gas, plus het volledige basisverbruik."
+  );
+
+  explain(
+    "Vermindering gasverbruik",
+    "vermindering = gasverbruik nu - gasverbruik na installatie",
+    "Het aantal kubieke meters gas dat per jaar wordt bespaard doordat de warmtepomp een deel van de verwarming overneemt."
+  );
+
+  explain(
+    "Extra elektriciteitsverbruik",
+    "extra elektra (kWh) = vermindering gas (m3) x omrekenfactor x rendement CV / COP",
+    "Het bespaarde gas wordt eerst omgerekend naar warmte in kWh (omrekenfactor m3 naar kWh, gecorrigeerd voor het rendement van de CV-ketel). Die warmte levert de warmtepomp; hoeveel stroom dat kost volgt uit de COP (het aantal kWh warmte per kWh stroom)."
+  );
+
+  explain(
+    "Huidige energierekening",
+    "huidige rekening = gasverbruik nu x gasprijs",
+    "De jaarlijkse energiekosten voor gas in de huidige situatie, op basis van de ingestelde gasprijs per m3."
+  );
+
+  explain(
+    "Nieuwe energierekening",
+    "nieuwe rekening = (gas na installatie x gasprijs) + (extra elektra x elektraprijs)",
+    "De jaarlijkse energiekosten na installatie: het resterende gasverbruik tegen de gasprijs, plus de extra stroom voor de warmtepomp tegen de elektraprijs."
+  );
+
+  explain(
+    "Besparing per jaar",
+    "besparing = huidige rekening - nieuwe rekening",
+    "Het verschil tussen de huidige en de nieuwe energierekening op jaarbasis."
+  );
+
+  explain(
+    "Besparing na huurverhoging",
+    "besparing na huur = besparing - huurverhoging per jaar",
+    "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken."
+  );
 
   var blob = doc.output("blob");
   return {
