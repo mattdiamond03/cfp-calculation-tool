@@ -237,7 +237,12 @@ export default function initCalculator(){
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function(){
+  var onReady = function(fn){
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  };
+
+  onReady(function(){
 
     syncPair(q('gasverbruikNumber'), q('gasverbruikRange'), function(v){ state.gasverbruik = v; }, function(v){ return Math.max(0, v); });
 
