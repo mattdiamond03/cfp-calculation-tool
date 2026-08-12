@@ -1,3 +1,4 @@
+export default function initCalculator(){
 (function(){
   "use strict";
 
@@ -424,3 +425,5 @@
   });
 
 })();
+
+}
