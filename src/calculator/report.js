@@ -17,7 +17,7 @@ var fmtNum2 = new Intl.NumberFormat("nl-NL", {
 });
 
 function m3(v) {
-  return fmtNum0.format(Math.round(v)) + " m3";
+  return fmtNum0.format(Math.round(v)) + " m³";
 }
 
 /**
@@ -160,12 +160,12 @@ export function buildReportPdf(data) {
     doc.text(String(value), W - M, y, { align: "right" });
     y += 4.6;
   }
-  smallRow("Gasprijs", fmtNum2.format(s.gasprijs) + " EUR / m3");
+  smallRow("Gasprijs", fmtNum2.format(s.gasprijs) + " EUR / m³");
   smallRow("Elektraprijs", fmtNum2.format(s.elektraprijs) + " EUR / kWh");
-  smallRow("Omrekenfactor m3 naar kWh", fmtNum2.format(s.omrekenfactor));
+  smallRow("Omrekenfactor m³ naar kWh", fmtNum2.format(s.omrekenfactor));
   smallRow("Rendement CV", Math.round(s.rendementCV * 100) + "%");
-  smallRow("M3 per bewoner", m3(s.m3PerBewoner));
-  smallRow("M3 voor koken op gas", m3(s.m3KokenOpGas));
+  smallRow("M³ per bewoner", m3(s.m3PerBewoner));
+  smallRow("M³ voor koken op gas", m3(s.m3KokenOpGas));
 
   y += 6;
   doc.setFontSize(7.5);
