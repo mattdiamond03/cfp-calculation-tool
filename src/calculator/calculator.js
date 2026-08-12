@@ -1,3 +1,5 @@
+import { buildReportPdf } from "./report.js";
+
 export default function initCalculator(){
 (function(){
   "use strict";
@@ -58,6 +60,8 @@ export default function initCalculator(){
     return Math.abs(cur - std) > 1e-9;
   }
 
+  var lastCalc = null;
+  var currentPdfUrl = null;
   var hasCalculated = false;
   var resultIsStale = false;
 
@@ -362,6 +366,13 @@ export default function initCalculator(){
     // ---------- Berekenen / Herbereken ----------
     q('calcButton').addEventListener('click', function(){
       renderResult();
+      lastCalc = {
+        state: JSON.parse(JSON.stringify(state)),
+        result: berekenBesparing(state),
+        basisverbruik: berekenBasisverbruik(),
+        huurBedrag: HUURVERHOGING_BEDRAG
+      };
+      q('reportButton').disabled = false;
       hasCalculated = true;
       resultIsStale = false;
       q('staleNote').hidden = true;
@@ -409,6 +420,8 @@ export default function initCalculator(){
       q('calcButton').textContent = 'Berekenen';
       q('resultPlaceholder').hidden = false;
       q('resultContent').hidden = true;
+      lastCalc = null;
+      q('reportButton').disabled = true;
 
       q('advancedPanel').classList.remove('open');
       q('advancedToggle').setAttribute('aria-expanded', 'false');
@@ -416,6 +429,58 @@ export default function initCalculator(){
       q('constantenToggle').setAttribute('aria-expanded', 'false');
 
       renderSettings();
+    });
+
+    // ---------- Rapportage ----------
+    var addressModal = q('addressModal');
+    var pdfModal = q('pdfModal');
+
+    function closeAddressModal(){ addressModal.hidden = true; }
+
+    q('reportButton').addEventListener('click', function(){
+      if (!lastCalc) return;
+      q('addressError').hidden = true;
+      addressModal.hidden = false;
+      q('addressInput').focus();
+    });
+    q('addressCancel').addEventListener('click', closeAddressModal);
+    addressModal.addEventListener('click', function(e){
+      if (e.target === addressModal) closeAddressModal();
+    });
+    q('addressInput').addEventListener('keydown', function(e){
+      if (e.key === 'Enter') q('addressConfirm').click();
+    });
+
+    q('addressConfirm').addEventListener('click', function(){
+      var address = q('addressInput').value.trim();
+      if (!address) { q('addressError').hidden = false; return; }
+      if (!lastCalc) return;
+
+      var report = buildReportPdf({
+        address: address,
+        state: lastCalc.state,
+        result: lastCalc.result,
+        basisverbruik: lastCalc.basisverbruik,
+        huurBedrag: lastCalc.huurBedrag
+      });
+
+      if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+      currentPdfUrl = report.url;
+
+      q('pdfModalTitle').textContent = report.title;
+      q('pdfFrame').src = report.url;
+      var dl = q('pdfDownload');
+      dl.href = report.url;
+      dl.setAttribute('download', report.filename);
+      q('pdfNewTab').href = report.url;
+
+      closeAddressModal();
+      pdfModal.hidden = false;
+    });
+
+    q('pdfClose').addEventListener('click', function(){
+      pdfModal.hidden = true;
+      q('pdfFrame').src = 'about:blank';
     });
 
     // accordions

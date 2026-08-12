@@ -475,3 +475,60 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;}
   }
+
+  /* ---------- rapportage ---------- */
+  .btn-report{
+    width:100%;
+    margin:0 0 4px;
+    padding:13px 16px;
+    border:1px solid var(--purple);
+    border-radius:var(--radius-md);
+    background:var(--white);
+    color:var(--purple);
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    transition:background .15s ease,opacity .15s ease;
+  }
+  .btn-report:hover:not(:disabled){background:var(--surface);}
+  .btn-report:disabled{opacity:.45;cursor:not-allowed;border-color:var(--border);color:var(--muted);}
+
+  .modal-overlay{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(34,17,41,.55);
+    display:flex;align-items:center;justify-content:center;
+    padding:18px;
+  }
+  .modal-overlay[hidden]{display:none;}
+  .modal-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    padding:20px;
+    width:100%;max-width:420px;
+    box-shadow:0 20px 50px rgba(34,17,41,.28);
+  }
+  .modal-title{
+    font-family:var(--font-display);
+    font-size:18px;margin:0 0 6px;color:var(--ink);
+  }
+  .modal-help{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45;}
+  #addressInput{
+    width:100%;padding:12px 14px;
+    border:1px solid var(--border);border-radius:var(--radius-sm);
+    font-size:15px;color:var(--ink);background:var(--surface);
+  }
+  #addressInput:focus{outline:2px solid var(--purple);outline-offset:1px;}
+  .modal-error{margin:8px 0 0;font-size:12px;color:#B3261E;}
+  .modal-actions{display:flex;gap:10px;margin-top:16px;}
+  .modal-actions .btn-primary,
+  .modal-actions .btn-secondary{flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;}
+  .pdf-card{max-width:560px;display:flex;flex-direction:column;max-height:90vh;}
+  #pdfFrame{
+    width:100%;flex:1;min-height:52vh;
+    border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);
+  }
+  .pdf-newtab{
+    display:block;text-align:center;margin-top:10px;
+    font-size:12px;color:var(--muted);text-decoration:underline;
+  }
