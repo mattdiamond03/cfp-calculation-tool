@@ -484,8 +484,7 @@ export default function initCalculator(){
         address: address,
         state: lastCalc.state,
         result: lastCalc.result,
-        basisverbruik: lastCalc.basisverbruik,
-        huurBedrag: lastCalc.huurBedrag
+        basisverbruik: lastCalc.basisverbruik
       });
 
       if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
