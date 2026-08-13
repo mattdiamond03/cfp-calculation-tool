@@ -135,6 +135,7 @@ export default function initCalculator(){
     q('copValue').textContent = state.cop.toFixed(1).replace('.', ',');
     q('m3PerBewonerValue').textContent = fmtM3(state.m3PerBewoner);
     q('m3KokenValue').textContent = fmtM3(state.m3KokenOpGas);
+    q('huurverhogingValue').textContent = '€ ' + state.huurverhogingBedrag + ' / jaar';
 
     toggleReset('dekkingsgraadReset', 'dekkingsgraad');
     toggleReset('copReset', 'cop');
@@ -144,7 +145,7 @@ export default function initCalculator(){
     toggleReset('rendementCVReset', 'rendementCV');
     toggleReset('m3PerBewonerReset', 'm3PerBewoner');
     toggleReset('m3KokenReset', 'm3KokenOpGas');
-    toggleReset('huurverhogingReset', 'huurverhogingAan');
+    toggleReset('huurverhogingReset', 'huurverhogingBedrag');
 
     var afwijkingen = CHECK_FIELDS.filter(function(f){
       return isDeviating(f.key);
