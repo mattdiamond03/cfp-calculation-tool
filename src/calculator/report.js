@@ -196,31 +196,38 @@ export function buildReportPdf(data) {
   doc.text(intro, M, y);
   y += intro.length * 4.6 + 6;
 
+  var TERM_LEAD = 4.9;
+  var FORMULA_LEAD = 4.2;
+  var BODY_LEAD = 4.3;
+  var BLOCK_GAP = 3.4;
+
   function explain(term, formula, text) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.8);
     var body = doc.splitTextToSize(text, W - 2 * M);
-    var needed = 5 + (formula ? 4.5 : 0) + body.length * 3.9 + 1.5;
-    if (y + needed > 285) {
+    var needed = TERM_LEAD + (formula ? FORMULA_LEAD : 0) + body.length * BODY_LEAD + BLOCK_GAP;
+    if (y + needed > 288) {
       doc.addPage();
       y = 25;
     }
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.8);
     doc.setTextColor(INK[0], INK[1], INK[2]);
     doc.text(term, M, y);
-    y += 4.4;
+    y += TERM_LEAD;
     if (formula) {
       doc.setFont("courier", "bold");
-      doc.setFontSize(8.2);
+      doc.setFontSize(8.4);
       doc.setTextColor(PURPLE[0], PURPLE[1], PURPLE[2]);
       var fl = doc.splitTextToSize(formula, W - 2 * M);
       doc.text(fl, M, y);
-      y += fl.length * 3.8 + 0.8;
+      y += fl.length * FORMULA_LEAD;
     }
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.8);
     doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
     doc.text(body, M, y);
-    y += body.length * 3.9 + 2.2;
+    y += body.length * BODY_LEAD + BLOCK_GAP;
   }
 
   explain(
@@ -228,7 +235,9 @@ export function buildReportPdf(data) {
     s.kokenOpGas
       ? "basisverbruik = (aantal bewoners x m3 per bewoner) + (m3 voor koken op gas)"
       : "basisverbruik = (aantal bewoners x m3 per bewoner)",
-    "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner en, indien van toepassing, koken op gas. Dit deel verandert niet door de warmtepomp (koken uitgezonderd van de besparing).",
+    s.kokenOpGas
+      ? "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner plus het gas voor koken. Dit deel verandert niet door de warmtepomp."
+      : "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner. Er wordt niet op gas gekookt, dus die term telt niet mee. Dit deel verandert niet door de warmtepomp.",
   );
 
   explain(
