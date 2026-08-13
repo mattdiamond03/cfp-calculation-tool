@@ -297,10 +297,12 @@ export function buildReportPdf(data) {
   }
 
   var blob = doc.output("blob");
+  var __pages = doc.internal.getNumberOfPages();
   return {
     blob: blob,
     url: URL.createObjectURL(blob),
     filename: filename,
     title: title,
+    __pages: __pages,
   };
 }
