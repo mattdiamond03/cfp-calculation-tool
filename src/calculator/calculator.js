@@ -339,7 +339,9 @@ export default function initCalculator(){
       markDirty();
     });
     q('huurverhogingReset').addEventListener('click', function(){
+      state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
       state.huurverhogingAan = STANDAARD.huurverhogingAan;
+      q('huurverhogingRange').value = state.huurverhogingBedrag;
       q('huurverhogingToggle').checked = state.huurverhogingAan;
       markDirty();
     });
