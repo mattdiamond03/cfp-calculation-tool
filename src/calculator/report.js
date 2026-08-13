@@ -183,7 +183,7 @@ export function buildReportPdf(data) {
   doc.setFontSize(9);
   doc.text("COMFORT PARTNERS | TBI", M, 12);
   doc.setFontSize(15);
-  doc.text("TEST123", M, 22);
+  doc.text("Toelichting op de berekening", M, 22);
   y = 42;
 
   doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
