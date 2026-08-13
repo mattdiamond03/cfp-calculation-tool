@@ -105,7 +105,7 @@ export function buildReportPdf(data) {
   row("Gasverbruik nu", m3(r.gasverbruikTotaal));
   row("Gasverbruik na installatie", m3(r.nieuweGasverbruikTotaal));
   row("Vermindering gasverbruik", m3(r.verminderingGasverbruik));
-  row("Huidige energierekening", fmtEUR0.format(r.oudeEnergierekening));
+  row("Huidige energierekening (schatting)", fmtEUR0.format(r.oudeEnergierekening));
   row("Nieuwe energierekening", fmtEUR0.format(r.nieuweEnergierekening));
   y += 4;
 
@@ -271,7 +271,7 @@ export function buildReportPdf(data) {
   );
 
   explain(
-    "Huidige energierekening",
+    "Huidige energierekening (schatting)",
     "huidige rekening = gasverbruik nu x gasprijs",
     "De jaarlijkse energiekosten voor gas in de huidige situatie, op basis van de ingestelde gasprijs per m3.",
   );
