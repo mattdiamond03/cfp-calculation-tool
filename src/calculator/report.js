@@ -116,7 +116,10 @@ export function buildReportPdf(data) {
       bold: true,
       size: 12,
     });
-    row("Huurverhoging per jaar", "- " + fmtEUR0.format(s.huurverhogingBedrag));
+    row(
+      "Huurverhoging per jaar (" + fmtEUR0.format(s.huurverhogingBedrag) + " per maand)",
+      "- " + fmtEUR0.format(s.huurverhogingBedrag * 12),
+    );
     row("Besparing per jaar (na huurverhoging)", fmtEUR0.format(r.besparingNaHuur), {
       bold: true,
       size: 12,
@@ -133,7 +136,10 @@ export function buildReportPdf(data) {
   heading("Gebruikte instellingen");
   row("Dekkingsgraad warmtepomp", Math.round(s.dekkingsgraad * 100) + "%");
   row("COP warmtepomp", s.cop.toFixed(1).replace(".", ","));
-  row("Huurverhoging meegerekend", s.huurverhogingAan ? "Ja" : "Nee");
+  row(
+    "Huurverhoging meegerekend",
+    s.huurverhogingAan ? "Ja (" + fmtEUR0.format(s.huurverhogingBedrag) + " per maand)" : "Nee",
+  );
   y += 8;
 
   // ---- Constanten (klein) ----
@@ -291,8 +297,12 @@ export function buildReportPdf(data) {
   if (s.huurverhogingAan) {
     explain(
       "Besparing na huurverhoging",
-      "besparing na huur = besparing - " + s.huurverhogingBedrag + " EUR per jaar",
-      "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
+      "besparing na huur = besparing - (huurverhoging per maand x 12)",
+      "De huurverhoging wordt ingesteld als maandbedrag (" +
+        fmtEUR0.format(s.huurverhogingBedrag) +
+        " per maand). Dat bedrag wordt maal 12 gedaan tot een jaarbedrag van " +
+        fmtEUR0.format(s.huurverhogingBedrag * 12) +
+        " en vervolgens van de jaarlijkse besparing afgetrokken.",
     );
   }
 
