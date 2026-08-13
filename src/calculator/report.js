@@ -28,10 +28,7 @@ export function buildReportPdf(data) {
   var s = data.state;
   var r = data.result;
   var title = "Besparingsrapportage " + data.address;
-  var filename =
-    ("Besparingsrapportage_" + data.address)
-      .replace(/[\\/:*?"<>|]/g, "")
-      .replace(/\s+/g, "_") + ".pdf";
+  var filename = ("Besparingsrapportage_" + data.address).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_") + ".pdf";
 
   var doc = new jsPDF({ unit: "mm", format: "a4" });
   var W = 210;
@@ -61,7 +58,7 @@ export function buildReportPdf(data) {
         year: "numeric",
       }),
     M,
-    y
+    y,
   );
   y += 10;
 
@@ -172,7 +169,7 @@ export function buildReportPdf(data) {
   doc.setFontSize(7.5);
   var disclaimer = doc.splitTextToSize(
     "Dit is een indicatieve berekening op basis van de ingevoerde en/of ingestelde waarden. Aan de uitkomst kunnen geen rechten worden ontleend. - Comfort Partners | TBI",
-    W - 2 * M
+    W - 2 * M,
   );
   doc.text(disclaimer, M, y);
 
@@ -193,15 +190,15 @@ export function buildReportPdf(data) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   var intro = doc.splitTextToSize(
-    "Hieronder staat per variabele uit de sectie 'Berekening' beschreven hoe deze wordt bepaald. Het gaat om de gebruikte logica en formules, niet om de uitkomsten zelf.",
-    W - 2 * M
+    "Hieronder staat per variabele uit de sectie 'Berekening' beschreven hoe deze wordt bepaald, met als doel om extra toelichting te geven bij de toegepaste rekenmethode.",
+    W - 2 * M,
   );
   doc.text(intro, M, y);
   y += intro.length * 4.6 + 6;
 
   function explain(term, formula, text) {
     var body = doc.splitTextToSize(text, W - 2 * M);
-    var needed = 6 + (formula ? 5 : 0) + body.length * 4.6 + 6;
+    var needed = 6 + (formula ? 5 : 0) + body.length * 4.3 + 3;
     if (y + needed > 280) {
       doc.addPage();
       y = 25;
@@ -212,78 +209,78 @@ export function buildReportPdf(data) {
     doc.text(term, M, y);
     y += 5;
     if (formula) {
-      doc.setFont("courier", "normal");
-      doc.setFontSize(8.5);
+      doc.setFont("helvetica", "italic");
+      doc.setFontSize(9);
       doc.setTextColor(PURPLE[0], PURPLE[1], PURPLE[2]);
       var fl = doc.splitTextToSize(formula, W - 2 * M);
       doc.text(fl, M, y);
-      y += fl.length * 4.2 + 1.5;
+      y += fl.length * 4 + 1;
     }
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
     doc.text(body, M, y);
-    y += body.length * 4.6 + 6;
+    y += body.length * 4.3 + 3;
   }
 
   explain(
     "Basisverbruik",
     "basisverbruik = (aantal bewoners x m3 per bewoner) + (koken op gas ? m3 voor koken : 0)",
-    "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner en, indien van toepassing, koken op gas. Dit deel verandert niet door de warmtepomp (koken uitgezonderd van de besparing)."
+    "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner en, indien van toepassing, koken op gas. Dit deel verandert niet door de warmtepomp (koken uitgezonderd van de besparing).",
   );
 
   explain(
     "Gasverbruik nu",
     "gasverbruik nu = ingevoerd jaarlijks gasverbruik",
-    "Het huidige totale gasverbruik per jaar zoals ingevoerd in stap 1. Hierin zitten zowel verwarming als het basisverbruik."
+    "Het huidige totale gasverbruik per jaar zoals ingevoerd in stap 1. Hierin zitten zowel verwarming als het basisverbruik.",
   );
 
   explain(
     "Gasverbruik voor verwarming",
     "gas voor verwarming = gasverbruik nu - basisverbruik",
-    "Het deel van het gasverbruik dat naar ruimteverwarming gaat. Alleen dit deel kan door de warmtepomp worden overgenomen."
+    "Het deel van het gasverbruik dat naar ruimteverwarming gaat. Alleen dit deel kan door de warmtepomp worden overgenomen.",
   );
 
   explain(
     "Gasverbruik na installatie",
     "gas na installatie = basisverbruik + (gas voor verwarming x (1 - dekkingsgraad))",
-    "De warmtepomp neemt een deel van de warmtevraag over: de dekkingsgraad. Het resterende deel van de verwarming blijft op gas, plus het volledige basisverbruik."
+    "De warmtepomp neemt een deel van de warmtevraag over: de dekkingsgraad. Het resterende deel van de verwarming blijft op gas, plus het volledige basisverbruik.",
   );
 
   explain(
     "Vermindering gasverbruik",
     "vermindering = gasverbruik nu - gasverbruik na installatie",
-    "Het aantal kubieke meters gas dat per jaar wordt bespaard doordat de warmtepomp een deel van de verwarming overneemt."
+    "Het aantal kubieke meters gas dat per jaar wordt bespaard doordat de warmtepomp een deel van de verwarming overneemt.",
   );
 
   explain(
     "Extra elektriciteitsverbruik",
     "extra elektra (kWh) = vermindering gas (m3) x omrekenfactor x rendement CV / COP",
-    "Het bespaarde gas wordt eerst omgerekend naar warmte in kWh (omrekenfactor m3 naar kWh, gecorrigeerd voor het rendement van de CV-ketel). Die warmte levert de warmtepomp; hoeveel stroom dat kost volgt uit de COP (het aantal kWh warmte per kWh stroom)."
+    "Het bespaarde gas wordt eerst omgerekend naar warmte in kWh (omrekenfactor m3 naar kWh, gecorrigeerd voor het rendement van de CV-ketel). Die warmte levert de warmtepomp; hoeveel stroom dat kost volgt uit de COP (het aantal kWh warmte per kWh stroom).",
   );
 
   explain(
     "Huidige energierekening",
     "huidige rekening = gasverbruik nu x gasprijs",
-    "De jaarlijkse energiekosten voor gas in de huidige situatie, op basis van de ingestelde gasprijs per m3."
+    "De jaarlijkse energiekosten voor gas in de huidige situatie, op basis van de ingestelde gasprijs per m3.",
   );
 
   explain(
     "Nieuwe energierekening",
     "nieuwe rekening = (gas na installatie x gasprijs) + (extra elektra x elektraprijs)",
-    "De jaarlijkse energiekosten na installatie: het resterende gasverbruik tegen de gasprijs, plus de extra stroom voor de warmtepomp tegen de elektraprijs."
+    "De jaarlijkse energiekosten na installatie: het resterende gasverbruik tegen de gasprijs, plus de extra stroom voor de warmtepomp tegen de elektraprijs.",
   );
 
   explain(
     "Besparing per jaar",
     "besparing = huidige rekening - nieuwe rekening",
-    "Het verschil tussen de huidige en de nieuwe energierekening op jaarbasis."
+    "Het verschil tussen de huidige en de nieuwe energierekening op jaarbasis.",
   );
 
   explain(
     "Besparing na huurverhoging",
     "besparing na huur = besparing - huurverhoging per jaar",
-    "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken."
+    "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
   );
 
   var blob = doc.output("blob");
