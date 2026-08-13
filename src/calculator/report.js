@@ -198,8 +198,8 @@ export function buildReportPdf(data) {
 
   var TERM_LEAD = 5.6;
   var FORMULA_LEAD = 4.8;
-  var BODY_LEAD = 4.75;
-  var BLOCK_GAP = 5.2;
+  var BODY_LEAD = 4.65;
+  var BLOCK_GAP = 4.9;
 
   function explain(term, formula, text) {
     doc.setFont("helvetica", "normal");
