@@ -198,34 +198,36 @@ export function buildReportPdf(data) {
 
   function explain(term, formula, text) {
     var body = doc.splitTextToSize(text, W - 2 * M);
-    var needed = 6 + (formula ? 5 : 0) + body.length * 4.3 + 3;
-    if (y + needed > 280) {
+    var needed = 5 + (formula ? 4.5 : 0) + body.length * 3.9 + 1.5;
+    if (y + needed > 285) {
       doc.addPage();
       y = 25;
     }
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
+    doc.setFontSize(9.5);
     doc.setTextColor(INK[0], INK[1], INK[2]);
     doc.text(term, M, y);
-    y += 5;
+    y += 4.4;
     if (formula) {
-      doc.setFont("helvetica", "italic");
-      doc.setFontSize(9);
+      doc.setFont("courier", "bold");
+      doc.setFontSize(8.2);
       doc.setTextColor(PURPLE[0], PURPLE[1], PURPLE[2]);
       var fl = doc.splitTextToSize(formula, W - 2 * M);
       doc.text(fl, M, y);
-      y += fl.length * 4 + 1;
+      y += fl.length * 3.8 + 0.8;
     }
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
+    doc.setFontSize(8.5);
     doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
     doc.text(body, M, y);
-    y += body.length * 4.3 + 3;
+    y += body.length * 3.9 + 2.2;
   }
 
   explain(
     "Basisverbruik",
-    "basisverbruik = (aantal bewoners x m3 per bewoner) + (koken op gas ? m3 voor koken : 0)",
+    s.kokenOpGas
+      ? "basisverbruik = (aantal bewoners x m3 per bewoner) + (m3 voor koken op gas)"
+      : "basisverbruik = (aantal bewoners x m3 per bewoner)",
     "Het deel van het gasverbruik dat niet met verwarmen te maken heeft: warm water per bewoner en, indien van toepassing, koken op gas. Dit deel verandert niet door de warmtepomp (koken uitgezonderd van de besparing).",
   );
 
