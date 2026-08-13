@@ -82,7 +82,7 @@ export default function initCalculator(){
     var nieuweGaskostenRV = nieuweGasverbruikRV * p.gasprijs;
     var kostenBasisverbruik = basisverbruik * p.gasprijs;
 
-    var huurverhogingBedrag = p.huurverhogingAan ? p.huurverhogingBedrag : 0;
+    var huurverhogingBedrag = p.huurverhogingAan ? p.huurverhogingBedrag * 12 : 0;
 
     var oudeEnergierekening = p.gasverbruik * p.gasprijs;
     var nieuweEnergierekening = extraElektrakosten + nieuweGaskostenRV + kostenBasisverbruik;
@@ -135,7 +135,7 @@ export default function initCalculator(){
     q('copValue').textContent = state.cop.toFixed(1).replace('.', ',');
     q('m3PerBewonerValue').textContent = fmtM3(state.m3PerBewoner);
     q('m3KokenValue').textContent = fmtM3(state.m3KokenOpGas);
-    q('huurverhogingValue').textContent = '€ ' + state.huurverhogingBedrag + ' / jaar';
+    q('huurverhogingValue').textContent = '€ ' + state.huurverhogingBedrag + ' / maand';
 
     toggleReset('dekkingsgraadReset', 'dekkingsgraad');
     toggleReset('copReset', 'cop');
