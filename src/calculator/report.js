@@ -297,8 +297,12 @@ export function buildReportPdf(data) {
   if (s.huurverhogingAan) {
     explain(
       "Besparing na huurverhoging",
-      "besparing na huur = besparing - " + s.huurverhogingBedrag + " EUR per jaar",
-      "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
+      "besparing na huur = besparing - (huurverhoging per maand x 12)",
+      "De huurverhoging wordt ingesteld als maandbedrag (" +
+        fmtEUR0.format(s.huurverhogingBedrag) +
+        " per maand). Dat bedrag wordt maal 12 gedaan tot een jaarbedrag van " +
+        fmtEUR0.format(s.huurverhogingBedrag * 12) +
+        " en vervolgens van de jaarlijkse besparing afgetrokken.",
     );
   }
 
