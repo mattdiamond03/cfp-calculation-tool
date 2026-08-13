@@ -4,8 +4,6 @@ export default function initCalculator(){
 (function(){
   "use strict";
 
-  var HUURVERHOGING_BEDRAG = 120; // vast bedrag, meegeteld alleen als de schakelaar aan staat
-
   var GASVERBRUIK_DEFAULT = 1000;
   var HUISHOUDEN_DEFAULT = { aantalBewoners: 2, kokenOpGas: false };
 
@@ -17,8 +15,9 @@ export default function initCalculator(){
     m3PerBewoner: 50,
     m3KokenOpGas: 37,
     dekkingsgraad: 0.7,
-    cop: 3.7,
-    huurverhogingAan: true
+    cop: 4.2,
+    huurverhogingAan: true,
+    huurverhogingBedrag: 10
   };
 
   var state = {
@@ -33,7 +32,8 @@ export default function initCalculator(){
     m3KokenOpGas: STANDAARD.m3KokenOpGas,
     dekkingsgraad: STANDAARD.dekkingsgraad,
     cop: STANDAARD.cop,
-    huurverhogingAan: STANDAARD.huurverhogingAan
+    huurverhogingAan: STANDAARD.huurverhogingAan,
+    huurverhogingBedrag: STANDAARD.huurverhogingBedrag
   };
 
   // Only fields with a genuine "model assumption" standard are checked for
