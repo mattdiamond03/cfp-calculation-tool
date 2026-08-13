@@ -288,11 +288,13 @@ export function buildReportPdf(data) {
     "Het verschil tussen de huidige en de nieuwe energierekening op jaarbasis.",
   );
 
-  explain(
-    "Besparing na huurverhoging",
-    "besparing na huur = besparing - huurverhoging per jaar",
-    "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
-  );
+  if (s.huurverhogingAan) {
+    explain(
+      "Besparing na huurverhoging",
+      "besparing na huur = besparing - huurverhoging per jaar",
+      "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
+    );
+  }
 
   var blob = doc.output("blob");
   return {
