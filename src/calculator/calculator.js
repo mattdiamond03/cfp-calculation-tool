@@ -82,7 +82,7 @@ export default function initCalculator(){
     var nieuweGaskostenRV = nieuweGasverbruikRV * p.gasprijs;
     var kostenBasisverbruik = basisverbruik * p.gasprijs;
 
-    var huurverhogingBedrag = p.huurverhogingAan ? HUURVERHOGING_BEDRAG : 0;
+    var huurverhogingBedrag = p.huurverhogingAan ? p.huurverhogingBedrag : 0;
 
     var oudeEnergierekening = p.gasverbruik * p.gasprijs;
     var nieuweEnergierekening = extraElektrakosten + nieuweGaskostenRV + kostenBasisverbruik;
