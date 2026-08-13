@@ -420,6 +420,7 @@ export default function initCalculator(){
       state.dekkingsgraad = STANDAARD.dekkingsgraad;
       state.cop = STANDAARD.cop;
       state.huurverhogingAan = STANDAARD.huurverhogingAan;
+      state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
 
       q('gasverbruikNumber').value = state.gasverbruik;
       q('gasverbruikRange').value = state.gasverbruik;
@@ -429,6 +430,7 @@ export default function initCalculator(){
       q('copRange').value = state.cop;
       q('m3PerBewonerRange').value = state.m3PerBewoner;
       q('m3KokenRange').value = state.m3KokenOpGas;
+      q('huurverhogingRange').value = state.huurverhogingBedrag;
       q('huurverhogingToggle').checked = state.huurverhogingAan;
       q('gasprijsInput').value = state.gasprijs;
       q('elektraprijsInput').value = state.elektraprijs;
