@@ -50,7 +50,7 @@ export default function initCalculator(){
     { key: 'm3KokenOpGas', label: 'M³ voor koken op gas' },
     { key: 'dekkingsgraad', label: 'Dekkingsgraad warmtepomp' },
     { key: 'cop', label: 'COP warmtepomp' },
-    { key: 'huurverhogingAan', label: 'Huurverhoging' }
+    { key: 'huurverhogingBedrag', label: 'Huurverhoging' }
   ];
 
   function isDeviating(key){
