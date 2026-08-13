@@ -261,8 +261,26 @@ export default function initCalculator(){
       markDirty();
     });
 
+    q('huurverhogingRange').addEventListener('input', function(){
+      var v = parseFloat(this.value);
+      state.huurverhogingBedrag = v;
+      state.huurverhogingAan = v > 0;
+      q('huurverhogingToggle').checked = state.huurverhogingAan;
+      markDirty();
+    });
+
     q('huurverhogingToggle').addEventListener('change', function(){
-      state.huurverhogingAan = this.checked;
+      if (this.checked) {
+        state.huurverhogingAan = true;
+        if (state.huurverhogingBedrag === 0) {
+          state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
+          q('huurverhogingRange').value = state.huurverhogingBedrag;
+        }
+      } else {
+        state.huurverhogingAan = false;
+        state.huurverhogingBedrag = 0;
+        q('huurverhogingRange').value = 0;
+      }
       markDirty();
     });
 
