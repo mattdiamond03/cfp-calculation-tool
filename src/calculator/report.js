@@ -21,7 +21,7 @@ function m3(v) {
 }
 
 /**
- * @param {{address:string, state:object, result:object, basisverbruik:number, huurBedrag:number}} data
+ * @param {{address:string, state:object, result:object, basisverbruik:number}} data
  * @returns {{blob:Blob, url:string, filename:string, title:string}}
  */
 export function buildReportPdf(data) {
