@@ -18,7 +18,7 @@ export default function initCalculator(){
     m3KokenOpGas: 37,
     dekkingsgraad: 0.7,
     cop: 3.7,
-    huurverhogingAan: false
+    huurverhogingAan: true
   };
 
   var state = {
