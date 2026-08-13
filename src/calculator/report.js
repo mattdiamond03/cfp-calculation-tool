@@ -116,7 +116,7 @@ export function buildReportPdf(data) {
       bold: true,
       size: 12,
     });
-    row("Huurverhoging per jaar", "- " + fmtEUR0.format(data.huurBedrag));
+    row("Huurverhoging per jaar", "- " + fmtEUR0.format(s.huurverhogingBedrag));
     row("Besparing per jaar (na huurverhoging)", fmtEUR0.format(r.besparingNaHuur), {
       bold: true,
       size: 12,
