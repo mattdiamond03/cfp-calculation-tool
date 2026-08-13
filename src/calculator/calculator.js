@@ -392,8 +392,7 @@ export default function initCalculator(){
       lastCalc = {
         state: JSON.parse(JSON.stringify(state)),
         result: berekenBesparing(state),
-        basisverbruik: berekenBasisverbruik(),
-        huurBedrag: HUURVERHOGING_BEDRAG
+        basisverbruik: berekenBasisverbruik()
       };
       q('reportButton').disabled = false;
       hasCalculated = true;
