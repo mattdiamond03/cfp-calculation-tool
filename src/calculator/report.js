@@ -21,7 +21,7 @@ function m3(v) {
 }
 
 /**
- * @param {{address:string, state:object, result:object, basisverbruik:number, huurBedrag:number}} data
+ * @param {{address:string, state:object, result:object, basisverbruik:number}} data
  * @returns {{blob:Blob, url:string, filename:string, title:string}}
  */
 export function buildReportPdf(data) {
@@ -116,7 +116,7 @@ export function buildReportPdf(data) {
       bold: true,
       size: 12,
     });
-    row("Huurverhoging per jaar", "- " + fmtEUR0.format(data.huurBedrag));
+    row("Huurverhoging per jaar", "- " + fmtEUR0.format(s.huurverhogingBedrag));
     row("Besparing per jaar (na huurverhoging)", fmtEUR0.format(r.besparingNaHuur), {
       bold: true,
       size: 12,
@@ -183,7 +183,7 @@ export function buildReportPdf(data) {
   doc.setFontSize(9);
   doc.text("COMFORT PARTNERS | TBI", M, 12);
   doc.setFontSize(15);
-  doc.text("TEST123", M, 22);
+  doc.text("Toelichting op de berekening", M, 22);
   y = 42;
 
   doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
@@ -291,7 +291,7 @@ export function buildReportPdf(data) {
   if (s.huurverhogingAan) {
     explain(
       "Besparing na huurverhoging",
-      "besparing na huur = besparing - huurverhoging per jaar",
+      "besparing na huur = besparing - " + s.huurverhogingBedrag + " EUR per jaar",
       "Wanneer een huurverhoging wordt meegerekend, wordt het jaarbedrag daarvan van de besparing afgetrokken.",
     );
   }

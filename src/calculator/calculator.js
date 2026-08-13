@@ -4,8 +4,6 @@ export default function initCalculator(){
 (function(){
   "use strict";
 
-  var HUURVERHOGING_BEDRAG = 120; // vast bedrag, meegeteld alleen als de schakelaar aan staat
-
   var GASVERBRUIK_DEFAULT = 1000;
   var HUISHOUDEN_DEFAULT = { aantalBewoners: 2, kokenOpGas: false };
 
@@ -17,8 +15,9 @@ export default function initCalculator(){
     m3PerBewoner: 50,
     m3KokenOpGas: 37,
     dekkingsgraad: 0.7,
-    cop: 3.7,
-    huurverhogingAan: true
+    cop: 4.2,
+    huurverhogingAan: true,
+    huurverhogingBedrag: 10
   };
 
   var state = {
@@ -33,7 +32,8 @@ export default function initCalculator(){
     m3KokenOpGas: STANDAARD.m3KokenOpGas,
     dekkingsgraad: STANDAARD.dekkingsgraad,
     cop: STANDAARD.cop,
-    huurverhogingAan: STANDAARD.huurverhogingAan
+    huurverhogingAan: STANDAARD.huurverhogingAan,
+    huurverhogingBedrag: STANDAARD.huurverhogingBedrag
   };
 
   // Only fields with a genuine "model assumption" standard are checked for
@@ -50,7 +50,7 @@ export default function initCalculator(){
     { key: 'm3KokenOpGas', label: 'M³ voor koken op gas' },
     { key: 'dekkingsgraad', label: 'Dekkingsgraad warmtepomp' },
     { key: 'cop', label: 'COP warmtepomp' },
-    { key: 'huurverhogingAan', label: 'Huurverhoging' }
+    { key: 'huurverhogingBedrag', label: 'Huurverhoging' }
   ];
 
   function isDeviating(key){
@@ -82,7 +82,7 @@ export default function initCalculator(){
     var nieuweGaskostenRV = nieuweGasverbruikRV * p.gasprijs;
     var kostenBasisverbruik = basisverbruik * p.gasprijs;
 
-    var huurverhogingBedrag = p.huurverhogingAan ? HUURVERHOGING_BEDRAG : 0;
+    var huurverhogingBedrag = p.huurverhogingAan ? p.huurverhogingBedrag : 0;
 
     var oudeEnergierekening = p.gasverbruik * p.gasprijs;
     var nieuweEnergierekening = extraElektrakosten + nieuweGaskostenRV + kostenBasisverbruik;
@@ -135,6 +135,7 @@ export default function initCalculator(){
     q('copValue').textContent = state.cop.toFixed(1).replace('.', ',');
     q('m3PerBewonerValue').textContent = fmtM3(state.m3PerBewoner);
     q('m3KokenValue').textContent = fmtM3(state.m3KokenOpGas);
+    q('huurverhogingValue').textContent = '€ ' + state.huurverhogingBedrag + ' / jaar';
 
     toggleReset('dekkingsgraadReset', 'dekkingsgraad');
     toggleReset('copReset', 'cop');
@@ -144,7 +145,7 @@ export default function initCalculator(){
     toggleReset('rendementCVReset', 'rendementCV');
     toggleReset('m3PerBewonerReset', 'm3PerBewoner');
     toggleReset('m3KokenReset', 'm3KokenOpGas');
-    toggleReset('huurverhogingReset', 'huurverhogingAan');
+    toggleReset('huurverhogingReset', 'huurverhogingBedrag');
 
     var afwijkingen = CHECK_FIELDS.filter(function(f){
       return isDeviating(f.key);
@@ -260,8 +261,26 @@ export default function initCalculator(){
       markDirty();
     });
 
+    q('huurverhogingRange').addEventListener('input', function(){
+      var v = parseFloat(this.value);
+      state.huurverhogingBedrag = v;
+      state.huurverhogingAan = v > 0;
+      q('huurverhogingToggle').checked = state.huurverhogingAan;
+      markDirty();
+    });
+
     q('huurverhogingToggle').addEventListener('change', function(){
-      state.huurverhogingAan = this.checked;
+      if (this.checked) {
+        state.huurverhogingAan = true;
+        if (state.huurverhogingBedrag === 0) {
+          state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
+          q('huurverhogingRange').value = state.huurverhogingBedrag;
+        }
+      } else {
+        state.huurverhogingAan = false;
+        state.huurverhogingBedrag = 0;
+        q('huurverhogingRange').value = 0;
+      }
       markDirty();
     });
 
@@ -320,7 +339,9 @@ export default function initCalculator(){
       markDirty();
     });
     q('huurverhogingReset').addEventListener('click', function(){
+      state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
       state.huurverhogingAan = STANDAARD.huurverhogingAan;
+      q('huurverhogingRange').value = state.huurverhogingBedrag;
       q('huurverhogingToggle').checked = state.huurverhogingAan;
       markDirty();
     });
@@ -350,6 +371,7 @@ export default function initCalculator(){
       state.dekkingsgraad = STANDAARD.dekkingsgraad;
       state.cop = STANDAARD.cop;
       state.huurverhogingAan = STANDAARD.huurverhogingAan;
+      state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
       q('gasprijsInput').value = STANDAARD.gasprijs;
       q('elektraprijsInput').value = STANDAARD.elektraprijs;
       q('omrekenfactorInput').value = STANDAARD.omrekenfactor;
@@ -358,6 +380,7 @@ export default function initCalculator(){
       q('m3KokenRange').value = STANDAARD.m3KokenOpGas;
       q('dekkingsgraadRange').value = STANDAARD.dekkingsgraad * 100;
       q('copRange').value = STANDAARD.cop;
+      q('huurverhogingRange').value = STANDAARD.huurverhogingBedrag;
       q('huurverhogingToggle').checked = STANDAARD.huurverhogingAan;
 
       markDirty();
@@ -369,8 +392,7 @@ export default function initCalculator(){
       lastCalc = {
         state: JSON.parse(JSON.stringify(state)),
         result: berekenBesparing(state),
-        basisverbruik: berekenBasisverbruik(),
-        huurBedrag: HUURVERHOGING_BEDRAG
+        basisverbruik: berekenBasisverbruik()
       };
       q('reportButton').disabled = false;
       hasCalculated = true;
@@ -398,6 +420,7 @@ export default function initCalculator(){
       state.dekkingsgraad = STANDAARD.dekkingsgraad;
       state.cop = STANDAARD.cop;
       state.huurverhogingAan = STANDAARD.huurverhogingAan;
+      state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
 
       q('gasverbruikNumber').value = state.gasverbruik;
       q('gasverbruikRange').value = state.gasverbruik;
@@ -407,6 +430,7 @@ export default function initCalculator(){
       q('copRange').value = state.cop;
       q('m3PerBewonerRange').value = state.m3PerBewoner;
       q('m3KokenRange').value = state.m3KokenOpGas;
+      q('huurverhogingRange').value = state.huurverhogingBedrag;
       q('huurverhogingToggle').checked = state.huurverhogingAan;
       q('gasprijsInput').value = state.gasprijs;
       q('elektraprijsInput').value = state.elektraprijs;
@@ -460,8 +484,7 @@ export default function initCalculator(){
         address: address,
         state: lastCalc.state,
         result: lastCalc.result,
-        basisverbruik: lastCalc.basisverbruik,
-        huurBedrag: lastCalc.huurBedrag
+        basisverbruik: lastCalc.basisverbruik
       });
 
       if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
