@@ -145,15 +145,18 @@
             <div>
               <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;">
                 <span class="field-name">Huurverhoging</span>
+                <span class="field-value" id="huurverhogingValue">€ 10 / jaar</span>
                 <button class="field-reset" id="huurverhogingReset" hidden>↺ standaard</button>
               </div>
-              <p class="field-help">Trekt € 120 per jaar af van de besparing, bijvoorbeeld bij een huurverhoging na installatie.</p>
+              <p class="field-help">Trekt het ingestelde jaarbedrag af van de besparing, bijvoorbeeld bij een huurverhoging na installatie.</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="huurverhogingToggle" checked aria-label="Huurverhoging meenemen in de berekening">
               <span class="switch-track"><span class="switch-thumb"></span></span>
             </label>
           </div>
+          <input type="range" id="huurverhogingRange" min="0" max="35" step="1" value="10" aria-label="Huurverhoging in euro per jaar">
+          <div class="range-scale"><span>0</span><span>17,50</span><span>35</span></div>
         </div>
 
         <button class="advanced-toggle" id="constantenToggle" aria-expanded="false" aria-controls="constantenPanel">
