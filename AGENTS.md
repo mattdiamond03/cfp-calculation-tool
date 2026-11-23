@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use the Cloud-generated clients and registered bearer middleware for Cloud access; this preserves managed credentials and authenticated calls.
