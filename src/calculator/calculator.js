@@ -9,7 +9,7 @@ export default function initCalculator() {
 
     var STANDAARD = {
       gasprijs: 1.86,
-      elektraprijs: 0.47,
+      elektraprijs: 0.35,
       omrekenfactor: 9.77,
       rendementCV: 0.95,
       m3PerBewoner: 50,
