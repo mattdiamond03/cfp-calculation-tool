@@ -60,6 +60,24 @@ export default function initCalculator() {
       return Math.abs(cur - std) > 1e-9;
     }
 
+    var corporatie = "";
+    function setHuur(bedrag) {
+      state.huurverhogingBedrag = bedrag;
+      state.huurverhogingAan = bedrag > 0;
+      syncHuurUI();
+    }
+    function syncHuurUI() {
+      q("huurverhogingRange").value = state.huurverhogingBedrag;
+      q("huurverhogingToggle").checked = state.huurverhogingAan;
+      q("corpHuurRange").value = state.huurverhogingBedrag;
+      q("corpHuurToggle").checked = state.huurverhogingAan;
+      q("corpHuurValue").textContent = "€ " + state.huurverhogingBedrag + " / maand";
+      var note = q("corpNote");
+      if (corporatie === "ymere") { note.hidden = false; note.innerHTML = "Bij Ymere geldt <strong>geen huurverhoging</strong>."; }
+      else if (corporatie === "alliantie") { note.hidden = false; note.innerHTML = "Bij De Alliantie geldt een huurverhoging van <strong>€ " + state.huurverhogingBedrag + " / maand</strong>."; }
+      else note.hidden = true;
+    }
+
     var lastCalc = null;
     var currentPdfUrl = null;
     var hasCalculated = false;
@@ -292,11 +310,30 @@ export default function initCalculator() {
         markDirty();
       });
 
+      q("corporatieSelect").addEventListener("change", function () {
+        corporatie = this.value;
+        q("corpOverig").hidden = corporatie !== "overig";
+        if (corporatie === "ymere") setHuur(0);
+        else if (corporatie === "alliantie") setHuur(10);
+        else syncHuurUI();
+        q("calcButton").disabled = !corporatie;
+        markDirty();
+      });
+      q("corpHuurRange").addEventListener("input", function () {
+        setHuur(parseFloat(this.value));
+        markDirty();
+      });
+      q("corpHuurToggle").addEventListener("change", function () {
+        setHuur(this.checked ? (state.huurverhogingBedrag || STANDAARD.huurverhogingBedrag) : 0);
+        markDirty();
+      });
+
       q("huurverhogingRange").addEventListener("input", function () {
         var v = parseFloat(this.value);
         state.huurverhogingBedrag = v;
         state.huurverhogingAan = v > 0;
         q("huurverhogingToggle").checked = state.huurverhogingAan;
+        syncHuurUI();
         markDirty();
       });
 
@@ -312,6 +349,7 @@ export default function initCalculator() {
           state.huurverhogingBedrag = 0;
           q("huurverhogingRange").value = 0;
         }
+        syncHuurUI();
         markDirty();
       });
 
@@ -375,7 +413,7 @@ export default function initCalculator() {
         state.huurverhogingBedrag = STANDAARD.huurverhogingBedrag;
         state.huurverhogingAan = STANDAARD.huurverhogingAan;
         q("huurverhogingRange").value = state.huurverhogingBedrag;
-        q("huurverhogingToggle").checked = state.huurverhogingAan;
+        syncHuurUI();
         markDirty();
       });
       var constResetMap = {
@@ -416,13 +454,13 @@ export default function initCalculator() {
         q("dekkingsgraadRange").value = STANDAARD.dekkingsgraad * 100;
         q("copRange").value = STANDAARD.cop;
         q("huurverhogingRange").value = STANDAARD.huurverhogingBedrag;
-        q("huurverhogingToggle").checked = STANDAARD.huurverhogingAan;
-
+        syncHuurUI();
         markDirty();
       });
 
       // ---------- Berekenen / Herbereken ----------
       q("calcButton").addEventListener("click", function () {
+        if (!corporatie) return;
         renderResult();
         lastCalc = {
           state: JSON.parse(JSON.stringify(state)),
@@ -471,6 +509,11 @@ export default function initCalculator() {
         q("elektraprijsInput").value = state.elektraprijs;
         q("omrekenfactorInput").value = state.omrekenfactor;
         q("rendementCVInput").value = state.rendementCV * 100;
+        corporatie = "";
+        q("corporatieSelect").value = "";
+        q("corpOverig").hidden = true;
+        q("calcButton").disabled = true;
+        syncHuurUI();
 
         hasCalculated = false;
         resultIsStale = false;

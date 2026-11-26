@@ -532,3 +532,5 @@
     display:block;text-align:center;margin-top:10px;
     font-size:12px;color:var(--muted);text-decoration:underline;
   }
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary:disabled:hover{background:var(--purple);}

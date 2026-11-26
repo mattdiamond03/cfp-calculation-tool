@@ -16,8 +16,8 @@
         <input type="number" id="gasverbruikNumber" inputmode="numeric" min="0" step="10" value="1000" aria-label="Jaarlijks gasverbruik in kubieke meter">
         <span class="unit">m³ / jaar</span>
       </div>
-      <input type="range" id="gasverbruikRange" min="0" max="4000" step="10" value="1000" aria-label="Jaarlijks gasverbruik in kubieke meter">
-      <div class="range-scale"><span>0</span><span>2.000</span><span>4.000+</span></div>
+      <input type="range" id="gasverbruikRange" min="0" max="3000" step="10" value="1000" aria-label="Jaarlijks gasverbruik in kubieke meter">
+      <div class="range-scale"><span>0</span><span>1.500</span><span>3.000+</span></div>
     </section>
 
     <section class="huishouden-section">
@@ -55,8 +55,41 @@
       <p class="derived-note">Berekend basisverbruik: <strong id="derivedBasisverbruik">100 m³</strong></p>
     </section>
 
+    <section class="huishouden-section">
+      <p class="eyebrow">Stap 3</p>
+      <h1 class="input-label">Uw woningcorporatie</h1>
+      <p class="input-help">Bij welke woningcorporatie huurt u? Dit bepaalt of er een huurverhoging geldt.</p>
+      <div class="field-group">
+        <div class="select-wrap">
+          <select id="corporatieSelect" aria-label="Woningcorporatie">
+            <option value="" selected disabled>Kies uw woningcorporatie</option>
+            <option value="ymere">Ymere</option>
+            <option value="alliantie">De Alliantie</option>
+            <option value="overig">Overig</option>
+          </select>
+        </div>
+      </div>
+      <div id="corpOverig" hidden>
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="switch-row">
+            <div style="display:flex;align-items:baseline;gap:8px;">
+              <span class="field-name">Huurverhoging</span>
+              <span class="field-value" id="corpHuurValue">€ 0 / maand</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="corpHuurToggle" aria-label="Huurverhoging van toepassing">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+          <input type="range" id="corpHuurRange" min="0" max="35" step="1" value="0" aria-label="Huurverhoging in euro per maand">
+          <div class="range-scale"><span>0</span><span>17,50</span><span>35</span></div>
+        </div>
+      </div>
+      <p class="derived-note" id="corpNote" hidden></p>
+    </section>
+
     <div class="action-row">
-      <button type="button" class="btn-primary" id="calcButton">Berekenen</button>
+      <button type="button" class="btn-primary" id="calcButton" disabled>Berekenen</button>
       <button type="button" class="btn-secondary" id="resetButton">Reset</button>
     </div>
     <button type="button" class="btn-report" id="reportButton" disabled>Genereer rapportage</button>
