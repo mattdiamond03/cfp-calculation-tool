@@ -168,8 +168,8 @@ export function buildReportPdf(data) {
   smallRow("Elektraprijs", fmtNum2.format(s.elektraprijs) + " EUR / kWh");
   smallRow("Omrekenfactor m³ naar kWh", fmtNum2.format(s.omrekenfactor));
   smallRow("Rendement CV", Math.round(s.rendementCV * 100) + "%");
-  smallRow("M³ per bewoner", m3(s.m3PerBewoner));
-  smallRow("M³ voor koken op gas", m3(s.m3KokenOpGas));
+  smallRow("Gasverbruik voor Tapwater per bewoner per jaar (M³)", m3(s.m3PerBewoner));
+  smallRow("Gasverbruik voor koken op gas per jaar (M³)", m3(s.m3KokenOpGas));
 
   y += 6;
   doc.setFontSize(7.5);
