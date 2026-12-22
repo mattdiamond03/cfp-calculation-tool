@@ -132,11 +132,11 @@ export default function AllECalculator() {
             {numeric("hotWaterGasPerResident", "Huidig gasverbruik tapwater per bewoner", "m³ / jaar", 0, undefined, 1)}
             {input.cookingOnGas && <>
               {numeric("cookingGas", "Huidig gasverbruik koken", "m³ / jaar", 0, undefined, 1)}
-              {numeric("cookingElectricity", "Extra elektriciteit voor koken", "kWh / jaar", 0, undefined, 1)}<p className="alle-assumption">175 kWh per jaar is een voorlopige schatting voor elektrisch koken, geen bevestigd installatiegegeven.</p>
+              {numeric("cookingElectricity", "Extra elektriciteit voor koken", "kWh / jaar", 0, undefined, 1)}<p className="alle-assumption">Standaard 1 op 1 omgerekend uit gas: 37 m³ × 9,77 kWh/m³ = ca. 361 kWh per jaar. Pas aan bij afwijkende gegevens.</p>
             </>}
             {numeric("gasFixedCosts", "Vaste gaskosten", "€ / jaar", 0)}
             <label className="alle-check"><input type="checkbox" checked={input.removeGasConnection} onChange={e => update("removeGasConnection", e.target.checked)} />Gasaansluiting wordt beëindigd</label>
-            <p className="field-help">Alleen dan vervallen de ingevoerde vaste gaskosten, mits er geen gasverbruik overblijft. Standaard € 0; vul uw echte jaarbedrag in.</p>
+            <p className="field-help">Alleen dan vervallen de ingevoerde vaste gaskosten, mits er geen gasverbruik overblijft. Standaard € 350 per jaar; vul uw echte jaarbedrag in.</p>
             <button type="button" className="reset-all-btn" onClick={() => { setInput(prev => ({ ...defaults, gas: prev.gas, residents: prev.residents, cookingOnGas: prev.cookingOnGas, corporation: prev.corporation, rentMonthly: prev.rentMonthly })); setDirty(snapshot !== null); }}>Herstel prijzen en constanten</button>
           </div>
         </details>
