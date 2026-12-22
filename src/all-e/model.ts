@@ -19,13 +19,14 @@ export interface AllEInput {
   gasFixedCosts: number;
 }
 
-// SCOP defaults supplied by the owner; cooking electricity remains provisional.
+// SCOP defaults supplied by the owner. Cooking electricity is converted 1:1 from cooking gas
+// (37 m³ × 9.77 kWh/m³ = 361.49 kWh). Fixed gas costs are € 350 per year and lapse with All-E.
 export const defaults: AllEInput = {
   gas: 1000, residents: 2, cookingOnGas: false,
   corporation: "", rentMonthly: 10, gasPrice: 1.86, electricityPrice: 0.35,
   gasKwh: 9.77, boilerEfficiency: 0.95, hotWaterGasPerResident: 50,
-  cookingGas: 37, cookingElectricity: 175, scopHeating: 3.9, scopHotWater: 2.2,
-  removeGasConnection: false, gasFixedCosts: 0,
+  cookingGas: 37, cookingElectricity: 361.49, scopHeating: 3.9, scopHotWater: 2.2,
+  removeGasConnection: true, gasFixedCosts: 350,
 };
 
 export function rentForCorporation(corporation: Corporation, custom: number): number {
@@ -75,9 +76,9 @@ export function explanation(s: AllEInput): { title: string; formula: string; des
     { title: "Gas voor ruimteverwarming", formula: `gas verwarming = jaarlijks gasverbruik − gas tapwater${s.cookingOnGas ? " − gas koken" : ""}`, description: "Het resterende gasverbruik wordt toegerekend aan ruimteverwarming; dit kan niet negatief zijn." },
     { title: "Elektriciteit voor ruimteverwarming", formula: "kWh verwarming = gas verwarming × omrekenfactor × rendement CV ÷ SCOP verwarming", description: "De All-E warmtepomp verzorgt alle ruimteverwarming. SCOP beschrijft het gemiddelde seizoensrendement." },
     { title: "Elektriciteit voor tapwater", formula: "kWh tapwater = gas tapwater × omrekenfactor × rendement CV ÷ SCOP tapwater", description: "Tapwater wordt volledig elektrisch verwarmd, met een afzonderlijke SCOP; hiervoor blijft geen gasgebruik over." },
-    ...(s.cookingOnGas ? [{ title: "Koken", formula: "extra kWh koken = ingesteld elektriciteitsverbruik koken", description: "Bij overstappen van gas naar elektrisch koken wordt extra elektriciteit meegerekend. Er blijft geen gasgebruik over." }] : []),
+    ...(s.cookingOnGas ? [{ title: "Koken", formula: "extra kWh koken = gas koken (m³) × omrekenfactor (1 op 1)", description: "Bij overstappen van gas naar elektrisch koken wordt het gasverbruik voor koken 1 op 1 omgerekend naar extra elektriciteit (standaard 37 m³ × 9,77 = ca. 361 kWh). Er blijft geen gasgebruik over." }] : []),
     { title: "Extra elektriciteit", formula: `extra kWh = kWh verwarming + kWh tapwater${s.cookingOnGas ? " + kWh koken" : ""}`, description: "Bestaand elektriciteitsverbruik buiten deze toepassingen is niet meegenomen; dat blijft in beide situaties gelijk." },
-    { title: "Vaste gaskosten", formula: "besparing vaste gaskosten = ingevoerde vaste kosten, alleen bij beëindigen aansluiting zonder resterend gas", description: "Vaste kosten vervallen niet automatisch door de plaatsing van een warmtepomp. Geef het echte jaarbedrag op en bevestig het beëindigen van de aansluiting." },
+    { title: "Vaste gaskosten", formula: "besparing vaste gaskosten = ingevoerde vaste kosten, alleen bij beëindigen aansluiting zonder resterend gas", description: "Bij All-E vervalt de gasaansluiting en dus de vaste gaskosten (standaard € 350 per jaar). Pas het bedrag aan naar het echte jaarbedrag, of schakel het beëindigen van de aansluiting uit als de aansluiting blijft bestaan." },
     { title: "Huidige en nieuwe energierekening", formula: "huidig = jaarlijks gas × gasprijs + vaste gaskosten\nnieuw = extra kWh × elektraprijs + resterend gas × gasprijs + resterende vaste gaskosten", description: "Vergelijking van de kosten die door de overstap veranderen; dit is niet de volledige energierekening van de woning." },
     { title: "Besparing", formula: "besparing = huidige energierekening − nieuwe energierekening", description: "Een negatieve uitkomst betekent dat de berekende jaarlijkse kosten toenemen." },
     ...(rentForCorporation(s.corporation, s.rentMonthly) > 0 ? [{ title: "Besparing na huurverhoging", formula: "jaarbedrag huurverhoging = maandbedrag × 12\nbesparing na huurverhoging = besparing − jaarbedrag huurverhoging", description: "De gekozen maandelijkse huurverhoging wordt altijd naar een jaarbedrag omgerekend." }] : []),
