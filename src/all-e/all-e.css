@@ -1,0 +1,26 @@
+.all-e .alle-intro { margin-bottom:24px; }
+.all-e .alle-intro p { font-size:13px; color:var(--muted); line-height:1.5; margin:10px 0 0; }
+.all-e .huishouden-section { margin-bottom:24px; }
+.all-e .field-name { display:block; margin-bottom:7px; }
+.all-e .alle-check { display:flex; align-items:flex-start; gap:10px; font-size:14px; font-weight:500; line-height:1.45; margin:12px 0; cursor:pointer; }
+.all-e .alle-check input { flex:none; width:18px; height:18px; margin-top:2px; accent-color:var(--purple); }
+.all-e .alle-cooking { padding:2px 12px; background:var(--surface); border-radius:var(--radius-sm); margin-bottom:12px; }
+.all-e .alle-assumption { font-size:12px; line-height:1.5; color:var(--muted); border-left:3px solid var(--purple-mid); padding:9px 12px; background:var(--surface); margin:14px 0; }
+.all-e .alle-settings { border-top:1px solid var(--border); margin:16px 0; }
+.all-e .alle-settings summary { cursor:pointer; padding:16px 2px; font-weight:600; font-size:14px; color:var(--purple); }
+.all-e .alle-settings summary span { font-size:11px; font-weight:400; color:var(--muted); margin-left:8px; }
+.all-e .alle-settings-inner { padding:0 2px 12px; }
+.all-e .alle-settings-inner h3.field-name { margin:24px 0 16px; }
+.all-e .btn-primary:disabled { opacity:.45; cursor:not-allowed; }
+.all-e .alle-breakdown { margin:0 0 20px; font-size:13px; }
+.all-e .alle-breakdown dt { color:var(--muted); margin-top:12px; }
+.all-e .alle-breakdown dd { margin:3px 0 0; font-family:var(--font-mono); color:var(--ink); font-weight:600; }
+.all-e .alle-formula { border-top:1px solid var(--border); padding:12px 0; }
+.all-e .alle-formula h3 { font-size:13px; font-weight:600; margin:0 0 6px; }
+.all-e .alle-formula p { color:var(--purple); font-family:var(--font-mono); font-size:12px; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; margin:0 0 7px; }
+.all-e .alle-formula small { color:var(--muted); font-size:12px; line-height:1.5; display:block; }
+.all-e .alle-report { margin:20px 0 10px; }
+.all-e .alle-report input { display:block; width:100%; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:12px; font-size:14px; margin-bottom:10px; }
+.all-e .alle-error { color:var(--purple-dark); font-size:13px; font-weight:600; }
+.all-e .compare-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; }
+.all-e .meter-digits { font-size:clamp(30px,9vw,44px); margin-top:12px; }

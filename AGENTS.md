@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Use the Cloud-generated clients and registered bearer middleware for Cloud access; this preserves managed credentials and authenticated calls.
+- Keep All-E UI, formulas and PDF generation in src/all-e, separate from src/calculator; this prevents All-E changes from affecting the existing hybrid model.
